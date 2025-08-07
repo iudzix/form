@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+      font-size: 14px;
+      margin: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 800px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .logo {
+      width: 70px;
+    }
+
+    .title {
+      text-align: center;
+      flex-grow: 1;
+      margin-top: -10px;
+    }
+
+    .title h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .title p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .mjt-box {
+      width: 60px;
+      text-align: center;
+      font-weight: bold;
+      margin-left: auto;
+      font-size: 14px;
+      padding: 2px 0;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 14px;
+    }
+
+    .form-section {
+      margin-top: 20px;
+    }
+
+    .form-line {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .form-line label {
+      margin-right: 5px;
+      white-space: nowrap;
+    }
+
+    input[type='text'] {
+      border: none;
+      border-bottom: 1px dashed black;
+      margin-right: 10px;
+      padding: 2px 4px;
+      font-size: 14px;
+      font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+    }
+
+    .short {
+      width: 60px;
+    }
+
+    .medium {
+      width: 150px;
+    }
+
+    .long {
+      width: 300px;
+    }
+
+    .radio-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 50px;
+      font-size: 14px;
+    }
+
+    .signature-line {
+      display: inline-block;
+      width: 300px;
+      border-bottom: 1px dashed #000;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .indent {
+      text-indent: 40px;
+      font-size: 14px;
+    }
+
+    ul.condition-list {
+      list-style: none;
+      padding-left: 40px;
+      margin-top: 0;
+      font-size: 14px;
+    }
+
+    .approval-table {
+      margin-top: 20px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .approval-table th,
+    .approval-table td {
+      border: 1px solid black;
+      padding: 0px 8px 60px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .approval-table th {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .approval-table .field {
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .approval-table textarea {
+      width: 95%;
+      height: 100px;
+      border: 1px dotted #ccc;
+      resize: none;
+      font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+
+    .signature-field {
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .signature-field p {
+      margin: 5px 0;
+    }
+
+    .signature-input {
+      width: 80%;
+      border: none;
+      border-bottom: 1px dashed #000;
+      text-align: center;
+      font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+    }
+
+    .form-buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 14px;
+      padding: 6px 20px;
+      margin: 5px;
+      font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+      cursor: pointer;
+    }
+
+    .page-footer {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 12px;
+    }
+
+    .date-input-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .short-date-input {
+      width: 30px;
+      text-align: center;
+      margin: 0 2px;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .short-year-input {
+      width: 40px;
+      text-align: center;
+      margin: 0 2px;
+      padding: 0;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <form>
+      <div class="header">
+        <img class="logo"
+          src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png"
+          alt="MJU Logo" />
+        <div class="title">
+          <h2>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ</h2>
+          <h3>สำหรับหลักสูตร 4 ปี และหลักสูตร 4 ปีเทียบเข้าเรียน (2ปี)</h3>
+        </div>
+        <div class="header-right">
+          <div class="mjt-box">มจท 16</div>
+          <div>เขียนที่ มหาวิทยาลัยแม่โจ้</div>
+          <div class="form-line">
+            <label>วันที่</label><input type="text" class="short" required
+              pattern="^(1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31)$" />
+            <label>เดือน</label><input type="text" class="short" required
+              pattern="^(มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคมพฤศจิกายน|ธันวาคม)$" />
+            <label>พ.ศ.</label><input type="text" class="short" required pattern="^25[0-9]{2}$" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <p>เรื่อง &nbsp;&nbsp;&nbsp;ขอโอนย้ายสาขาวิชาต่างคณะ</p>
+        <p>
+          เรียน &nbsp;&nbsp;&nbsp;คณบดีคณะ (คณะใหม่)
+          <select name="group" id="group" class="long" required>
+            <option value="" selected>- กรุณาเลือกคณะ -</option>
+            <option value="คณะบริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+            <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+            <option value="คณะผลิตกรรมการเกษตร">คณะผลิตกรรมการเกษตร</option>
+            <option value="คณะศิลปศาสตร์">คณะศิลปศาสตร์</option>
+            <option value="คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม">คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม
+            </option>
+            <option value="คณะสารสนเทศและการสื่อสาร">คณะสารสนเทศและการสื่อสาร</option>
+            <option value="คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ">คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ</option>
+            <option value="คณะวิศวกรรมและอุตสาหกรรมเกษตร">คณะวิศวกรรมและอุตสาหกรรมเกษตร</option>
+            <option value="คณะพัฒนาการท่องเที่ยว">คณะพัฒนาการท่องเที่ยว</option>
+            <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+            <option value="คณะสัตวศาสตร์และเทคโนโลยี">คณะสัตวศาสตร์และเทคโนโลยี</option>
+            <option value="วิทยาลัยบริหารศาสตร์">วิทยาลัยบริหารศาสตร์</option>
+            <option value="วิทยาลัยพลังงานทดแทน">วิทยาลัยพลังงานทดแทน</option>
+            <option value="วิทยาลัยนานาชาติ">วิทยาลัยนานาชาติ</option>
+            <option value="มหาวิทยาลัยแม่โจ้-แพร่ เฉลิมพระเกียรติ">มหาวิทยาลัยแม่โจ้-แพร่ เฉลิมพระเกียรติ</option>
+            <option value="มหาวิทยาลัยแม่โจ้-ชุมพร">มหาวิทยาลัยแม่โจ้-ชุมพร</option>
+            <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+            <option value="คณะสัตวแพทย์ศาสตร์">คณะสัตวแพทย์ศาสตร์</option>
+          </select>
+        </p>
+        <p>สิ่งที่ส่งมาด้วย &nbsp;&nbsp;&nbsp;ใบรายงานผลการศึกษา</p>
+      </div>
+
+      <div class="form-section">
+        <div class="form-line">
+          <label>ข้าพเจ้า</label>
+          <div class="radio-group">
+            <input type="radio" id="mr" name="title" value="นาย" required /><label for="mr">นาย</label>
+            <input type="radio" id="mrs" name="title" value="นาง" /><label for="mrs">นาง</label>
+            <input type="radio" id="ms" name="title" value="นางสาว" /><label for="ms">นางสาว</label>
+          </div>
+          <label>ชื่อ-นามสกุล</label><input type="text" class="long" pattern="^[ก-๙\s]{2,50}$" required />
+        </div>
+
+        <div class="form-line">
+          <label>รหัสนักศึกษา</label><input type="text" class="medium" pattern="^[0-9]{10}$" required />
+          <label>โทรศัพท์มือถือ</label><input type="text" class="medium" pattern="^[0-9]{10}$" required />
+          <label>ระบบ</label><input type="text" class="short" required />
+        </div>
+
+        <div class="form-line">
+          <label>หลักสูตร</label>
+          <div class="radio-group">
+            <input type="radio" id="course1" name="course" value="4-5 ปี" required />
+            <label for="course1">4 - 5 ปี</label>
+            <input type="radio" id="course2" name="course" value="4 ปีเทียบเข้าเรียน" />
+            <label for="course2">4 ปีเทียบเข้าเรียน (2ปี)</label>
+            <div class="radio-group">
+              <input type="radio" id="regular" name="system" value="ภาคปกติ" required />
+              <label for="regular">ภาคปกติ</label>
+              <input type="radio" id="weekend" name="system" value="ภาคสมทบ" />
+              <label for="weekend">ภาคสมทบ</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-line">
+          <label>สาขาวิชา</label><input type="text" class="long" pattern="^[ก-๙\s]{2,50}$" required />
+          <label>คณะ</label>
+          <select name="group" id="group" class="long" required>
+            <option value="" selected>- กรุณาเลือกคณะ -</option>
+            <option value="คณะบริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+            <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+            <option value="คณะผลิตกรรมการเกษตร">คณะผลิตกรรมการเกษตร</option>
+            <option value="คณะศิลปศาสตร์">คณะศิลปศาสตร์</option>
+            <option value="คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม">คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม
+            </option>
+            <option value="คณะสารสนเทศและการสื่อสาร">คณะสารสนเทศและการสื่อสาร</option>
+            <option value="คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ">คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ</option>
+            <option value="คณะวิศวกรรมและอุตสาหกรรมเกษตร">คณะวิศวกรรมและอุตสาหกรรมเกษตร</option>
+            <option value="คณะพัฒนาการท่องเที่ยว">คณะพัฒนาการท่องเที่ยว</option>
+            <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+            <option value="คณะสัตวศาสตร์และเทคโนโลยี">คณะสัตวศาสตร์และเทคโนโลยี</option>
+            <option value="วิทยาลัยบริหารศาสตร์">วิทยาลัยบริหารศาสตร์</option>
+            <option value="วิทยาลัยพลังงานทดแทน">วิทยาลัยพลังงานทดแทน</option>
+            <option value="วิทยาลัยนานาชาติ">วิทยาลัยนานาชาติ</option>
+            <option value="มหาวิทยาลัยแม่โจ้-แพร่ เฉลิมพระเกียรติ">มหาวิทยาลัยแม่โจ้-แพร่ เฉลิมพระเกียรติ</option>
+            <option value="มหาวิทยาลัยแม่โจ้-ชุมพร">มหาวิทยาลัยแม่โจ้-ชุมพร</option>
+            <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+            <option value="คณะสัตวแพทย์ศาสตร์">คณะสัตวแพทย์ศาสตร์</option>
+          </select>
+        </div>
+
+        <div class="form-line">
+          <label>มีความประสงค์จะขอโอนย้ายไปสาขาวิชา</label><input type="text" class="long" pattern="^[ก-๙\s]{2,50}$"
+            required />
+        </div>
+
+        <div class="form-line">
+          <label>เนื่องจาก</label><input type="text" class="long" pattern="^[ก-๙\s]{2,50}$" required />
+        </div>
+      </div>
+
+      <div class="form-section">
+        <p class="indent">
+          ทั้งนี้ ข้าพเจ้ามีคุณสมบัติครบถ้วนในการขอโอนย้ายสาขาวิชา ดังนี้ คือ
+        </p>
+        <p><strong>หลักสูตร 4 ปีเทียบเข้าเรียน (2ปี)</strong></p>
+        <ul class="condition-list">
+          <li>- ได้ศึกษาในสาขาวิชาเดิมแล้วไม่น้อยกว่า 1 ภาคการศึกษาปกติ</li>
+          <li>
+            - มีหน่วยกิตสะสมไม่น้อยกว่า 18 หน่วยกิต และมีคะแนนเฉลี่ยสะสมไม่ต่ำกว่า
+            2.00
+          </li>
+        </ul>
+        <p><strong>หลักสูตร 4 ปี</strong></p>
+        <ul class="condition-list">
+          <li>- ได้ศึกษาในสาขาวิชาเดิมแล้วไม่น้อยกว่า 2 ภาคการศึกษาปกติ</li>
+          <li>
+            - มีหน่วยกิตสะสมไม่น้อยกว่า 30 หน่วยกิต และมีคะแนนเฉลี่ยสะสมไม่ต่ำกว่า
+            2.00
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-section">
+        <div class="form-line">
+          <label>และยืนยันคำขอโอนย้ายภายในคณะก่อนวันที่</label><input type="text" class="medium"
+            pattern="^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(25[0-9]{2})$" placeholder="00/00/2500" required />
+        </div>
+        <p>จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ</p>
+      </div>
+
+      <div class="signature">
+        <p>ขอแสดงความนับถือ</p>
+        <p>(1)</p>
+        <p>(................................................)</p>
+        <p>นักศึกษา</p>
+      </div>
+      <table class="approval-table">
+        <thead>
+          <tr>
+            <th>ความเห็นของสาขาวิชาเดิม</th>
+            <th>ความเห็นของสาขาวิชาที่จะรับโอนย้าย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <p>(2) ความเห็นอาจารย์ที่ปรึกษา</p>
+              <div class="field">
+                <div style="
+                    height: 80px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+                  <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+                </div>
+                <div class="signature-field">
+                  <p>..................................................</p>
+                  <p>(..................................................)</p>
+                  <p>อาจารย์ที่ปรึกษา</p>
+                  <div class="form-line" style="justify-content: center">
+                    <label>วันที่</label><input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/25<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{2}$"
+                      required />
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <p>(5) ความเห็นประธานกรรมการบริหารหลักสูตร</p>
+              <div class="field">
+                <div style="
+                    height: 80px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+                  <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+                </div>
+                <div class="signature-field">
+                  <p>..................................................</p>
+                  <p>(..................................................)</p>
+                  <p>ประธานกรรมการบริหารหลักสูตร.......................................</p>
+                  <div class="form-line" style="justify-content: center">
+                    <label>วันที่</label><input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/25<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{2}$"
+                      required />
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>(3) ความเห็นประธานกรรมการบริหารหลักสูตร</p>
+              <div class="field">
+                <div style="
+                    height: 80px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+                  <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+                </div>
+                <div class="signature-field">
+                  <p>..................................................</p>
+                  <p>(..................................................)</p>
+                  <p>ประธานกรรมการบริหารหลักสูตร..........................</p>
+                  <div class="form-line" style="justify-content: center">
+                    <label>วันที่</label><input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/25<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{2}$"
+                      required />
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <p>(6) ความเห็นคณบดีคณะ</p>
+              <div class="field">
+                <div style="
+                    height: 80px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+                  <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+                </div>
+                <div class="signature-field">
+                  <input type="radio" id="approve" name="approval" value="อนุมัติ" required />
+                  <label for="approve">อนุมัติ</label>
+                  <input type="radio" id="reject" name="approval" value="ไม่อนุมัติ" />
+                  <label for="reject">ไม่อนุมัติ</label>
+                </div>
+                <div class="signature-field">
+                  <p>..................................................</p>
+                  <p>(..................................................)</p>
+                  <p>คณบดีคณะ...............................</p>
+                  <div class="form-line" style="justify-content: center">
+                    <label>วันที่</label><input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/25<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{2}$"
+                      required />
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>(4) ความเห็นคณบดีคณะ</p>
+              <div class="field">
+                <div style="
+                    height: 95px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+                  <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+                </div>
+                <div class="signature-field">
+                  <input type="radio" id="approve" name="approval" value="อนุมัติ" required />
+                  <label for="approve">เห็นชอบ</label>
+                  <input type="radio" id="reject" name="approval" value="ไม่อนุมัติ" />
+                  <label for="reject">ไม่เห็นชอบ</label>
+                </div>
+                <div class="signature-field">
+                  <p>..................................................</p>
+                  <p>(..................................................)</p>
+                  <p>ประธานกรรมการบริหารหลักสูตร..........................</p>
+                  <div class="form-line" style="justify-content: center">
+                    <label>วันที่</label><input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+                      required />/25<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{2}$"
+                      required />
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <p>(7) งานเงินรายได้ กองคลัง ชั้น 1 สำนักงานอธิการบดี</p>
+              <p>ได้รับชำระเงินจำนวน 500 บาท เป็นที่เรียบร้อยแล้ว</p>
+              <label>และได้ออกใบเสร็จรับเงินเล่มที่</label><input type="text" style="width: 30px" pattern="^[0-9]$"
+                required />เลขที่<input type="text" style="width: 30px" pattern="^[0-9]$" required />
+              <div class="signature-field"><br>
+                <p>..................................................</p>
+                <p>(..................................................)ผู้รับเงิน</p>
+                <p>นักวิชาการเงินและบัญชี</p>
+                <div class="form-line" style="justify-content: center">
+                  <label>วันที่</label><input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                    required />/<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{1}$"
+                    required />/25<input type="text" style="width: 30px" maxlength="2" pattern="^[0-9]{2}$" required />
+                </div>
+              </div>
+  </div>
+  </td>
+  </tr>
+  <tr>
+    <td>
+      <p>(8) ความเห็นผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</p>
+      <div class="field">
+        <div style="
+                    height: 95px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+          <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+        </div>
+        <div class="signature-field">
+          <p>..................................................</p>
+          <p>(..................................................)</p>
+          <p>ผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</p>
+          <div class="form-line" style="justify-content: center">
+            <label>วันที่</label><input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+              required />/<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$" required />/25<input
+              type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{2}$" required />
+          </div>
+        </div>
+      </div>
+    </td>
+    <td>
+      <p>(9) ความเห็นหัวหน้ากลุ่มภารกิจทะเบียนเรียนฯ</p>
+      <div class="field">
+        <div style="
+                    height: 95px;
+                    border-bottom: 1px dotted #ccc;
+                    margin-bottom: 10px;
+                  ">
+          <textarea style="
+                        width: 95%;
+                        height: 100%;
+                        border: none;
+                        resize: none;
+                        font-family: 'Sarabun', 'TH Sarabun New', sans-serif;
+                        padding: 5px;
+                      " placeholder="กรอกความคิดเห็นที่นี่..." required></textarea>
+        </div>
+        <div class="signature-field">
+          <p>..................................................</p>
+          <p>(..................................................)</p>
+          <p>หัวหน้ากลุ่มภารกิจทะเบียนเรียน ประมวลผลฯ</p>
+          <div class="form-line" style="justify-content: center">
+            <label>วันที่</label><input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+              required />/<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$" required />/25<input
+              type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{2}$" required />
+          </div>
+        </div>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <p>(10) สำหรับเจ้าหน้าที่ดำเนินการ</p>
+      <p>ดำเนินการย้ายสาขาวิชาเป็นที่เรียบร้อยแล้ว</p>
+      <label> รหัสนักศึกษาใหม่คือ</label><input type="text" class="medium" pattern="^[0-9]{10}$" required />
+      <div class="signature-field"><br>
+        <p>..................................................</p>
+        <p>(..................................................)</p>
+        <p>ผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</p>
+        <div class="form-line" style="justify-content: center">
+          <label>วันที่</label><input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$"
+            required />/<input type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{1}$" required />/25<input
+            type="text" style="width: 25px" maxlength="2" pattern="^[0-9]{2}$" required />
+        </div>
+      </div>
+      </div>
+    </td>
+    <td>
+
+    </td>
+
+  </tr>
+  </tbody>
+  </table>
+  <p>หมายเหตุ - การโอนย้ายสาขาวิชาทั้งภายในคณะ และต่างคณะ จะกระทำได้เพียงครั้งเดียว</p>
+  <p> - การยื่นคำร้องขอโอนย้ายสาขาวิชาทั้งภายในคณะ และต่างคณะ ที่ได้รับอนุมัติแล้ว
+    จะต้องบันทึกที่กลุ่มภารกิจทะเบียนเรียนประมวลผล </p>
+  <p> และรับเข้าสำนักบริหารและพัฒนาวิชาการ ก่อนเริ่มต้นภาคเรียนปกติที่ขอโอนย้ายไม่น้อยกว่า 4 สัปดาห์</p>
+  <p> - นักศึกษาที่ขอโอนย้ายสาขาวิชาต่างคณะ จะต้องมีระยะเวลาศึกษาอยู่ในสาขาวิชาที่โอนย้ายเข้า
+    ก่อนจบการศึกษาและมีสิทธิขอรับปริญญา ดังนี้</p>
+  <p>หลักสูตร 4 ปี เทียบเท่าเรียน (2ปี) จะต้องมีระยะเวลาศึกษาอยู่ในสาขาวิชาที่โอนย้ายเข้าไม่น้อยกว่า 2 ภาคการศึกษาปกติ
+  </p>
+  <p>หลักสูตร 4 ปี จะต้องมีระยะเวลาศึกษาอยู่ในสาขาวิชาที่โอนย้ายเข้าไม่น้อยกว่า 4 ภาคการศึกษาปกติ</p>
+  <div class="form-buttons">
+    <button type="submit">ยืนยันคำร้อง</button>
+  </div>
+  </form>
+  </div>
+  <script>
+    document.querySelector('form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const requiredElements = this.querySelectorAll('[required]');
+      let isValid = true;
+      let emptyFields = [];
+      requiredElements.forEach(element => {
+        if (element.tagName !== 'INPUT' || (element.type !== 'radio' && element.type !== 'checkbox')) {
+          if (element.value.trim() === '' || element.value === '- กรุณาเลือกคณะ -') {
+            isValid = false;
+            emptyFields.push(element.getAttribute('name') || element.getAttribute('id') || element.placeholder || 'บางช่อง');
+          }
+        } else if (element.type === 'radio') {
+          const radioGroupName = element.name;
+          const radioGroup = this.querySelectorAll(`input[name="${radioGroupName}"]`);
+          let isChecked = false;
+          radioGroup.forEach(radio => {
+            if (radio.checked) {
+              isChecked = true;
+            }
+          });
+          if (!isChecked && !emptyFields.includes(radioGroupName)) {
+            isValid = false;
+            emptyFields.push(radioGroupName);
+          }
+        }
+      });
+      if (!isValid) {
+        const alertMessage = 'กรุณากรอกหรือเลือกข้อมูลในช่องต่อไปนี้ให้ครบถ้วน:\n' + [...new Set(emptyFields)].join('\n');
+        alert(alertMessage);
+      } else {
+        alert('แบบฟอร์มถูกต้อง! กำลังส่งข้อมูล...');
+
+      }
+    });
+  </script>
+</body>
+
+</html>
